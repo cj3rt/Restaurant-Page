@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites Restaurant</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+header {
+    background-color: #8B4513;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+section {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#home {
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+.menu-filters {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    background-color: #8B4513;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.filter-btn.active {
+    background-color: #A0522D;
+}
+
+.menu-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.menu-item {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 1rem;
+    width: calc(33.333% - 1rem);
+    box-sizing: border-box;
+}
+
+.menu-item h3 {
+    margin-top: 0;
+}
+
+.menu-item.hidden {
+    display: none;
+}
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .menu-item {
+        width: calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-item {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Delicious Bites Restaurant</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Welcome to Delicious Bites</h2>
+        <p>Experience the finest cuisine in a cozy atmosphere.</p>
+    </section>
+
+    <section id="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="appetizers">Appetizers</button>
+            <button class="filter-btn" data-category="mains">Mains</button>
+            <button class="filter-btn" data-category="desserts">Desserts</button>
+        </div>
+        <div class="menu-items">
+            <!-- Menu items will be populated by JS -->
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Delicious Bites has been serving authentic flavors since 2010. Our chefs use only the freshest ingredients to create memorable dining experiences.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p><strong>Address:</strong> 123 Main Street, City, State 12345</p>
+        <p><strong>Phone Number:</strong> (555) 123-4567</p>
+        <p><strong>Email:</strong> info@deliciousbites.com</p>
+        <p><strong>Business Hours:</strong><br>
+        Monday - Thursday: 11am - 10pm<br>
+        Friday - Saturday: 11am - 11pm<br>
+        Sunday: 12pm - 9pm</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Delicious Bites Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script>
+const menuItems = [
+    { name: 'Caesar Salad', category: 'appetizers', price: '$12', description: 'Crisp romaine lettuce with parmesan and croutons.' },
+    { name: 'Garlic Bread', category: 'appetizers', price: '$8', description: 'Freshly baked bread with garlic butter.' },
+    { name: 'Chicken Parmesan', category: 'mains', price: '$18', description: 'Breaded chicken breast with marinara and cheese.' },
+    { name: 'Grilled Salmon', category: 'mains', price: '$22', description: 'Fresh salmon fillet with seasonal vegetables.' },
+    { name: 'Spaghetti Carbonara', category: 'mains', price: '$16', description: 'Classic pasta with pancetta and egg sauce.' },
+    { name: 'Tiramisu', category: 'desserts', price: '$10', description: 'Traditional Italian dessert with coffee and mascarpone.' },
+    { name: 'Chocolate Lava Cake', category: 'desserts', price: '$9', description: 'Warm chocolate cake with molten center.' },
+    { name: 'Fruit Tart', category: 'desserts', price: '$11', description: 'Fresh seasonal fruits on pastry cream.' },
+];
+
+function displayMenuItems(items) {
+    const menuContainer = document.querySelector('.menu-items');
+    menuContainer.innerHTML = '';
+    items.forEach(item => {
+        const itemElement = document.createElement('div');
+        itemElement.className = 'menu-item';
+        itemElement.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>${item.description}</p>
+            <span class="price">${item.price}</span>
+        `;
+        menuContainer.appendChild(itemElement);
+    });
+}
+
+function filterMenu(category) {
+    const filteredItems = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+    displayMenuItems(filteredItems);
+}
+
+function setupFilters() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            const category = button.dataset.category;
+            filterMenu(category);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    displayMenuItems(menuItems);
+    setupFilters();
+});
+    </script>
+</body>
+</html>
